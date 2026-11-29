@@ -3,6 +3,14 @@
 ## Project overview
 Docker Compose stack that runs a Django application behind Nginx with PostgreSQL for persistent storage. The application implements a minimal user registration flow with server-side validations and database-backed persistence.
 
+## Screenshots
+
+![User registration form served by Django behind Nginx](screenshots/app-ui.png)
+
+| Rows persisted in PostgreSQL | Table schema with unique constraint |
+|---|---|
+| ![SELECT on the usuarios table](screenshots/db-rows.png) | ![psql \\d usuarios](screenshots/db-schema.png) |
+
 ## Functional scope
 - Create a user with a unique `nombre_usuario`
 - Validate empty input and duplicate usernames
@@ -85,8 +93,6 @@ You can also execute a one-off query without entering the psql prompt:
 docker compose exec db psql -U usuario_django -d usuarios_db -c "SELECT count(*) FROM usuarios;"
 ```
 
-## Evidence
-- The `screenshots/` directory is reserved for evidence assets related to the application UI or runtime behavior.
 
 ## Operational commands (Docker Compose)
 ```
